@@ -7,6 +7,7 @@ Example usage:
 from ostir.ostir import run_ostir
 
 seq = "ACUUCUAAUUUAUUCUAUUUAUUCGCGGAUAUGCAUAGGAGUGCUUCGAUGUCAU"
+
 results = run_ostir(seq, name="my_sequence", aSD="ACCTCCTTA", threads=8)
 print(results)
 
