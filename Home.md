@@ -17,7 +17,7 @@ Explains the thermodynamic model and shows typical results for _E. coli_ genes.
 ### [Installation](wiki/Installation)
 Methods that are available for installing OSTIR and its dependencies.
 
-### [Command Line Usage](wiki/Command Line Usage)
+### [Command Line Usage](wiki/CommandLineUsage)
 How to run OSTIR at the command line with an explanation of input and output file formats.
 
 ### [Python Module Usage](wiki/PythonModuleUsage)
