@@ -1,5 +1,3 @@
-# Python Module Usage
-
 OSTIR can be called from within a Python script via the `run_ostir` function. This function returns a list of the translation initiation rates (expression levels) predicted for each start codon in the sequence.
 
 Example usage:
