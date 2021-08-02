@@ -1,4 +1,4 @@
-# OSTIR Documentation
+**Welcome to the OSTIR Documentation!**
 
 `OSTIR` is a Python package for predicting the rates at which ribosomes will bind to and initiate
 translation from different start codons in bacterial mRNAs. It uses the ViennaRNA software
