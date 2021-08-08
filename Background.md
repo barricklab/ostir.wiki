@@ -1,51 +1,51 @@
-Gene expression in bacteria begins with an RNA polymerase transcribing portions of its genomic DNA into RNA copies. For messenger RNAs (mRNAs) that encode proteins, a ribosome then binds to a start codon in the mRNA and translates its nucleotide sequence into an amino acid sequence until it encounters a stop codon. Because the pool of ribosomes in a cell is limited, start codons on different mRNAs compete for ribosome binding, and the rate of translation initiation at a gene's start codon is an important determinant of how much protein it will produce relative to other genes.
+## Gene Expression in Bacteria
 
-OSTIR uses a thermodynamic model developed by Salis et al. (2009) to predict the relative rate of translation initiation from different start codons in bacterial mRNAs. This model assumes that the rate of translation initiation is related to the free energy change upon binding of the ribosome to a given start codon on an mRNA.
+Gene expression in bacteria begins with an RNA polymerase transcribing portions of the genome from DNA into RNA. For messenger RNAs (mRNAs) that encode proteins, a ribosome then binds to a start codon and translates its nucleotide sequence into an amino acid sequence until it encounters a stop codon and terminates. Because the pool of ribosomes in a cell is limited, start codons on different mRNAs compete for ribosome binding. This makes the rate of translation initiation at a gene's start codon an important determinant of how much protein it will produce relative to other genes.
 
-This energy is broken down into several different components that can be calculated using mRNA folding/interaction energies or derived from experiments. OSTIR uses the open source [ViennaRNA package](https://github.com/ViennaRNA/ViennaRNA) for the necessary RNA energy calculations. 
+## Thermodynamic Model of Translation Initiation
+
+**OSTIR uses a thermodynamic model developed by Salis et al. (2009) to predict the relative rate of translation initiation from a start codon in a bacterial mRNA.** This model assumes that the rate of translation initiation is related to the free energy change upon binding of the ribosome to utilize a given start codon in an mRNA sequence. This energy is broken down into several different components that can be calculated using mRNA folding/interaction energies or derived from experiments. OSTIR uses the open source [ViennaRNA package](https://github.com/ViennaRNA/ViennaRNA) for the necessary RNA secondary structure energy calculations. 
 
 The energy components are:
 
+<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA:rRNA}"> \
 **Ribosome binding to the mRNA**\
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA:rRNA}">
+The energy of base pairing between the anti-Shine-Dalgarno sequence in the ribosome and the ribosome binding site located upstream of the start codon in the mRNA. The anti-Shine-Dalgarno sequence consists of the nine RNA bases located at the 3&prime; end of the 16S rRNA subunit. This energy is calculated as the minimum free energy found for these nine bases pairing to the mRNA sequence.
 
-The energy of base pairing between the anti-Shine-Dalgarno sequence in the ribosome and the ribosome binding site located upstream of the start codon in the mRNA.
-
+<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{start}"> \
 **Initiator tRNA binding to the start codon**\
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{start}">
-
 The energy of base pairing between the three bases in the anti-codon of the initiator transfer RNA (tRNA) and the start codon in the mRNA.
 
+<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{spacing}"> \
 **Ribosome binding site to start codon spacing**\
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{spacing}">
+There is an optimal spacing in the mRNA between the start codon and the ribosome binding site that supports efficient translation initiation. Deviation from this optimal spacing incurs an energy penalty based on a quadratic model fit to experimental data for longer-than-optimal spacing and a sigmoidal model fit to experimental data for shorter-than-optimal spacing.
 
-There is an optimal spacing between the start codon and the ribosome binding site. Based on experimental results, a penalty is fit.
+<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{standby}"> \
+**Accessing the standby site**\
+The energy required to unfold any secondary structure that is initially present in the mRNA that hides the "standby site", which consists of the four bases upstream of the ribosome binding site. The standby site is the location where the ribosome initially begins to interact with the mRNA during ribosome binding. This energy is calculated by finding the difference between the minimum free energy of the mRNA subsequence [_start_-35, _start_+35] when the standby site subsequence [RBS-5, RBS-1] is allowed to base pair versus when it is forced to be single-stranded. Note that this RBS position is taken as the most 5&prime; base pair formed to the anti-Shine-Dalgarno sequence. (It's binding may not involve all nine of its bases).
 
+<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA}"> \
 **mRNA unfolding**\
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA}">
+The energy required to unfold any secondary structure that is initially present around the start codon in the mRNA on its own in order to allow the ribosome to bind and translation to proceed. This energy is calculated by finding the minimum free energy of the mRNA subsequence [_start_-35, _start_+35].
 
-The energy required to unfold any structure that is initially present in the mRNA on its own in order to allow the ribosome to bind.
-
-**Standby site energy**\
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{standby}">
-
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA:rRNA}">, <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA:rRNA}">
-
-We can combine these to calculate the total free energy change of ribosome binding to a given start codon:
+OSTIR combines all five of these energies to calculate the total free energy change of ribosome binding to a given start codon:
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{total} = \Delta G_{mRNA:rRNA} + \Delta G_{start\:codon} + \Delta G_{spacing} - \Delta G_{standby\:site} - \Delta G_{mRNA}">
 
-Then we can fit an effective temperature and 
-
 <img src="https://render.githubusercontent.com/render/math?math=expression = log(K)e^{-\Beta \Delta G_{total}}">
 
+In addition to fitting the spacing energy penalty from experimental measurements, OSTIR fits the proportionality constant <img src="https://render.githubusercontent.com/render/math?math=K"> and a Boltzmann factor <img src="https://render.githubusercontent.com/render/math?math=\Beta"> in this equation using measurements of fluorescent protein expression from plasmids constructed to have different ribosome binding site contexts as described in Salis et al. (2009). The input data and a script to perform the fitting procedure are provided in the [`calibration`](https://github.com/barricklab/ostir/tree/master/calibration) directory.
 
-log(K)*e^(-β( )  
+## Results for Start Codons of _E. coli_ Genes
 
-Although this model should apply for any bacterial species, OSTIR is specifically parameterized based on experiments with _E. coli_.
+Although the general thermodynamic model used by OSTIR should apply for any bacterial species, it is specifically parameterized based on experiments in _Escherichia coli_.
 
-If we use OSTIR to calculate (MG1655) (not all of which is expressed as mRNA)
+Because OSTIR predictions are relative, it can be helpful to have a reference frame for what value indicates a strong start codon that is likely to drive an appreciable amount of gene expression in a bacterial cell versus a weak start codon that is likely to not be (very) active.
 
-# References
+The graph below shows the results of using OSTIR on the entire _E. coli MG1655 genome (GenBank:NC_000913.3). For annotated genes that are expressed as proteins, there is . Random sequences peak at and range from
+
+Note that there are many potential start codons predicted to have strong, but that these are expected to be in regions of the genome that are not transcribed into mRNA.
+
+## References
 
 Salis HM, Mirsky EA, Voigt CA. (2009) Automated Design of Synthetic Ribosome Binding Sites to Control Protein Expression. *Nat. Biotechnol.* **27**:946–950. https://doi.org/10.1038/nbt.1568.
