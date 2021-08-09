@@ -1,11 +1,11 @@
-## [Home](wiki/Home)
+## [Home](Home)
 
-### [Background](wiki/Background)
+### [Background](Background)
 
 ### [Installation](Installation)
 
-### [Command Line Usage](wiki/Command-Line-Usage)
+### [Command Line Usage](Command-Line-Usage)
 
-### [Python Module Usage](wiki/Python-Module-Usage)
+### [Python Module Usage](Python-Module-Usage)
 
-### [Developer Information](wiki/Development)
+### [Developer Information](Development)
