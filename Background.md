@@ -63,8 +63,8 @@ The graph below shows the results of using OSTIR on the entire _E. coli_ MG1655 
 
 ## References
 
+Lorenz R, Bernhart SH, Höner Zu Siederdissen C, Tafer H, Flamm C, Stadler PF, Hofacker, IL. (2011) ViennaRNA Package 2.0. *Algorithms Mol. Biol.* **6**:26. https://doi.org/10.1186/1748-7188-6-26.
+
 Salis HM, Mirsky EA, Voigt CA. (2009) Automated Design of Synthetic Ribosome Binding Sites to Control Protein Expression. *Nat. Biotechnol.* **27**:946–950. https://doi.org/10.1038/nbt.1568.
 
 Salis HM. (2011) The Ribosome Binding Site Calculator. *Methods Enzymol.* **498**:19–42. https://doi.org/10.1016/B978-0-12-385120-8.00002-4.
-
-Lorenz R, Bernhart SH, Höner Zu Siederdissen C, Tafer H, Flamm C, Stadler PF, Hofacker, IL. (2011) ViennaRNA Package 2.0. *Algorithms Mol. Biol.* **6**:26. https://doi.org/10.1186/1748-7188-6-26.
