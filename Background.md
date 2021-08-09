@@ -4,17 +4,17 @@ Gene expression in bacteria begins with an RNA polymerase transcribing portions 
 
 ## Thermodynamic Model of Translation Initiation
 
-**OSTIR uses a thermodynamic model developed by Salis et al. (2009) to predict the relative rate of translation initiation from a start codon in a bacterial mRNA.** This model assumes that the rate of translation initiation is related to the free energy change upon binding of the ribosome to utilize a given start codon in an mRNA sequence. This energy is broken down into several different components that can be calculated using mRNA folding/interaction energies or derived from experiments. OSTIR uses the open source [ViennaRNA package](https://github.com/ViennaRNA/ViennaRNA) for the necessary RNA secondary structure energy calculations. 
+**OSTIR uses a thermodynamic model developed by Salis et al. (2009) to predict the relative rate of translation initiation from different start codons in bacterial mRNAs.** This model assumes that the rate of translation initiation is determined by the free energy change upon binding of the ribosome to utilize a given start codon in an mRNA sequence. This energy is broken down into several different components that can be calculated using mRNA folding/interaction energies or derived from experiments. OSTIR uses the open source [ViennaRNA package](https://github.com/ViennaRNA/ViennaRNA) for the necessary RNA secondary structure energy calculations. 
 
-The energy components are:
+The five energy components are:
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA:rRNA}"> \
 **Ribosome binding to the mRNA**\
-The energy of base pairing between the anti-Shine-Dalgarno sequence in the ribosome and the ribosome binding site located upstream of the start codon in the mRNA. The anti-Shine-Dalgarno sequence consists of the nine RNA bases located at the 3&prime; end of the 16S rRNA subunit. This energy is calculated as the minimum free energy found for these nine bases pairing to the mRNA sequence.
+This term is the energy of base pairing between the anti-Shine-Dalgarno sequence in the ribosome and the ribosome binding site located upstream of the start codon in the mRNA. The anti-Shine-Dalgarno sequence consists of the nine RNA bases located at the 3&prime; end of the 16S rRNA subunit. This energy is calculated as the minimum free energy found for these nine bases pairing to the mRNA sequence.
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{start}"> \
 **Initiator tRNA binding to the start codon**\
-The energy of base pairing between the three bases in the anti-codon of the initiator transfer RNA (tRNA) and the start codon in the mRNA.
+This term is the energy of base pairing between the three bases in the anti-codon of the initiator transfer RNA (tRNA) and the start codon in the mRNA.
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{spacing}"> \
 **Ribosome binding site to start codon spacing**\
@@ -22,11 +22,11 @@ There is an optimal spacing in the mRNA between the start codon and the ribosome
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{standby}"> \
 **Accessing the standby site**\
-The energy required to unfold any secondary structure that is initially present in the mRNA that hides the "standby site", which consists of the four bases upstream of the ribosome binding site. The standby site is the location where the ribosome initially begins to interact with the mRNA during ribosome binding. This energy is calculated by finding the difference between the minimum free energy of the mRNA subsequence [_start_-35, _start_+35] when the standby site subsequence [RBS-5, RBS-1] is allowed to base pair versus when it is forced to be single-stranded. Note that this RBS position is taken as the most 5&prime; base pair formed to the anti-Shine-Dalgarno sequence. (It's binding may not involve all nine of its bases).
+This term is the energy required to unfold any secondary structure that is initially present in the mRNA that hides the "standby site", which consists of the four bases upstream of the ribosome binding site. The standby site is the location where the ribosome initially begins to interact with the mRNA during ribosome binding. This energy is calculated by finding the difference between the minimum free energy of the mRNA subsequence [_start_-35, _start_+35] when the standby site subsequence [RBS-5, RBS-1] is allowed to base pair versus when it is forced to be single-stranded. Note that this RBS position is taken as the most 5&prime; base pair formed to the anti-Shine-Dalgarno sequence. (It's binding may not involve all nine of its bases).
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA}"> \
 **mRNA unfolding**\
-The energy required to unfold any secondary structure that is initially present around the start codon in the mRNA on its own in order to allow the ribosome to bind and translation to proceed. This energy is calculated by finding the minimum free energy of the mRNA subsequence [_start_-35, _start_+35].
+This term is the energy required to unfold any secondary structure that is initially present around the start codon in the mRNA on its own in order to allow the ribosome to bind and translation to proceed. This energy is calculated by finding the minimum free energy of the mRNA subsequence [_start_-35, _start_+35].
 
 OSTIR combines all five of these energies to calculate the total free energy change of ribosome binding to a given start codon:
 
