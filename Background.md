@@ -35,7 +35,7 @@ The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mR
 
 ### Predicting the translation initiation rate
 
-These five energies are combined to calculate the total free energy change of ribosome binding to a given start codon:
+These five energies are combined to calculate the total free energy change of ribosome binding to a given start codon. The standby and mRNA structure energies are subtracted because these structures must be disrupted for translation initiation.
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{total} = \Delta G_{final} - \Delta G_{initial} = (\Delta G_{mRNA:rRNA} %2B \Delta G_{start \, codon} %2B \Delta G_{spacing} - \Delta G_{standby}) - \Delta G_{mRNA}">
 
