@@ -1,4 +1,4 @@
-OSTIR can be called from within a Python script via the `run_ostir` function. This function returns a list of the translation initiation rates (expression levels) predicted for each start codon in the sequence.
+OSTIR can be called from within a Python script via the `run_ostir()` function. This function returns a list of the translation initiation rates (expression levels) predicted for start codons in the sequence.
 
 Example usage:
 ```python3
@@ -21,3 +21,5 @@ Parameters:
 - `aSD`: anti-Shine-Dalgarno sequence. Defaults to that of *E. coli*.
 - `threads`: Number of parallel processes to launch during prediction.
 - `verbose`: Prints debug information
+
+Each item in the returned Python list is a dictionary that has the [output columns described on the Command Line Usage page](wiki/Command-Line-Usage#Output-Column-Descriptions).
