@@ -49,6 +49,8 @@ The proportionality constant <img src="https://render.githubusercontent.com/rend
 
 The input data and a script to fit these constants and the additional parameters in the spacing penalty model are provided in the [`calibration`](https://github.com/barricklab/ostir/tree/master/calibration) directory.
 
+A full descripton of the thermodynamic model and some assumptions of this approach can be found in Salis (2011).
+
 ## Results for start codons of _E. coli_ genes
 
 Although the general thermodynamic model used by OSTIR should apply for any bacterial species, it is specifically parameterized based on experiments in _Escherichia coli_.
@@ -62,5 +64,7 @@ The graph below shows the results of using OSTIR on the entire _E. coli_ MG1655 
 ## References
 
 Salis HM, Mirsky EA, Voigt CA. (2009) Automated Design of Synthetic Ribosome Binding Sites to Control Protein Expression. *Nat. Biotechnol.* **27**:946–950. https://doi.org/10.1038/nbt.1568.
+
+Salis HM. (2011) The Ribosome Binding Site Calculator. *Methods Enzymol.* **498**:19–42. https://doi.org/10.1016/B978-0-12-385120-8.00002-4.
 
 Lorenz R, Bernhart SH, Höner Zu Siederdissen C, Tafer H, Flamm C, Stadler PF, Hofacker, IL. (2011) ViennaRNA Package 2.0. *Algorithms Mol. Biol.* **6**:26. https://doi.org/10.1186/1748-7188-6-26.
