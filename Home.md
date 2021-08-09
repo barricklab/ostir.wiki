@@ -4,7 +4,7 @@
 translation from different start codons in bacterial mRNAs. The code builds on the last open
 source version of the [RBS calculator](https://github.com/hsalis/Ribosome-Binding-Site-Calculator-v1.0).
 
-### [Background](wiki/Background)
+### [Background](Background)
 Explains the thermodynamic model and shows typical results for _E. coli_ genes.
 
 ### [Installation](wiki/Installation)
