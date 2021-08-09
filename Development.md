@@ -1,4 +1,4 @@
-**OSTIR is an open-source project (GPLv3). **
+**OSTIR is an open-source project (GPLv3).**
 
 We welcome [pull requests](https://github.com/barricklab/ostir/pulls) to fix bugs or add functionality. 
 
