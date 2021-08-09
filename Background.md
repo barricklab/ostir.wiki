@@ -39,10 +39,12 @@ These five energies are combined to calculate the total free energy change of ri
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{total} = \Delta G_{final} - \Delta G_{initial} = (\Delta G_{mRNA:rRNA} %2B \Delta G_{start \, codon} %2B \Delta G_{spacing} - \Delta G_{standby}) - \Delta G_{mRNA}">
 
+\
 Finally, we can predict translation initiation rates based on an equation that is derived from the standard relationship between the standard change in the Gibbs free energy of the overall ribosome binding reaction and the equilibrium constant that it predicts for binding of ribosomes to this particular start codon.
 
-<img src="https://render.githubusercontent.com/render/math?math=translation\:\:initiation\:\:rate = Ke^{-\Beta \Delta G_{total}}">
+<img src="https://render.githubusercontent.com/render/math?math=Translation\:\:Initiation\:\:Rate = Ke^{-\Beta \Delta G_{total}}">
 
+\
 The proportionality constant <img src="https://render.githubusercontent.com/render/math?math=K"> and Boltzmann factor <img src="https://render.githubusercontent.com/render/math?math=\Beta"> in this equation are fit using measurements of fluorescent protein expression from plasmids constructed to have different ribosome binding site contexts as described in Salis et al. (2009). <img src="https://render.githubusercontent.com/render/math?math=K"> is proportional to the relative mRNA levels of different transcripts. (If a promoter is twice as strong, it will double.) <img src="https://render.githubusercontent.com/render/math?math=\Beta"> is the reciprocal of the universal gas constant times the effective temperature of the system <img src="https://render.githubusercontent.com/render/math?math=RT">. 
 
 The input data and a script to fit these constants and the additional parameters in the spacing penalty model are provided in the [`calibration`](https://github.com/barricklab/ostir/tree/master/calibration) directory.
