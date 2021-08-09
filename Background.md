@@ -16,7 +16,7 @@ The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mR
 ### 2. Start codon binding to the initiator tRNA
 The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{start\;codon}"> term is the energy of base pairing between the three bases in the anti-codon of the initiator transfer RNA (tRNA) and the start codon in the mRNA.
 
-<p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_start.png" width="600"></p>
+<p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_start_codon.png" width="600"></p>
 
 ### 3. Spacing between the ribosome binding site and the start codon
 There is an optimal spacing in the mRNA between the start codon and the ribosome binding site that supports efficient translation initiation. Deviation from this optimal spacing incurs the energy penalty <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{spacing}"> based on a quadratic model fit to experimental data for longer-than-optimal spacing and a sigmoidal model fit to experimental data for shorter-than-optimal spacing.
