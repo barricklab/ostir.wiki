@@ -1,9 +1,5 @@
 OSTIR is an open-source project (GPLv3). 
 
-We welcome [pull requests](https://github.com/barricklab/ostir/pulls) to fix bugs or add features and [discussion](https://github.com/barricklab/ostir/issues) of future directions so work can be coordinated.
+We welcome [pull requests](https://github.com/barricklab/ostir/pulls) to fix bugs or add functionality. 
 
-Some possible contributions:
-
-* Adding a design function that will output RBS sequences that give specified translation initiation rates.
-* Improving the underlying thermodynamic model so that OSTIR makes more accurate predictions.
-* Testing predictions of the model in organisms other than _E. coli_.
+Please visit the [Issue Tracker](https://github.com/barricklab/ostir/issues) to discuss future directions and ongoing work on the codebase. If you have specific needs for integrating OSTIR into your computational pipeline, this is a good place to discuss those. We've also added several possibilities for general enhancements that someone could begin as coding projects.************
