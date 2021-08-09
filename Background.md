@@ -13,15 +13,15 @@ The five energy components are:
 This term is the energy of base pairing between the anti-Shine-Dalgarno sequence in the ribosome and the ribosome binding site located upstream of the start codon in the mRNA. The anti-Shine-Dalgarno sequence consists of the nine RNA bases located at the 3&prime; end of the 16S rRNA subunit. This energy is calculated as the minimum free energy found for these nine bases pairing to the mRNA sequence.
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{start}"> \
-**2. Initiator tRNA binding to the start codon**\
+**2. Start codon binding to the initiator tRNA**\
 This term is the energy of base pairing between the three bases in the anti-codon of the initiator transfer RNA (tRNA) and the start codon in the mRNA.
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{spacing}"> \
-**3. Ribosome binding site to start codon spacing**\
+**3. Spacing between the ribosome binding site and the start codon**\
 There is an optimal spacing in the mRNA between the start codon and the ribosome binding site that supports efficient translation initiation. Deviation from this optimal spacing incurs an energy penalty based on a quadratic model fit to experimental data for longer-than-optimal spacing and a sigmoidal model fit to experimental data for shorter-than-optimal spacing.
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{standby}"> \
-**4. Accessing the standby site**\
+**4. Standby site accessibility**\
 This term is the energy required to unfold any secondary structure that is initially present in the mRNA that hides the "standby site", which consists of the four bases upstream of the ribosome binding site (RBS). The standby site is the location where the ribosome initially begins to interact with the mRNA during ribosome binding. This energy is calculated by finding the difference between the minimum free energy of the mRNA subsequence [_start_-35, _start_+35] when the standby site subsequence [RBS-5, RBS-1] is allowed to base pair versus when it is forced to be single-stranded. Note that this RBS position is taken as the most 5&prime; base pair formed to the anti-Shine-Dalgarno sequence. (It's binding may not involve all nine of its bases).
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA}"> \
