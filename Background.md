@@ -23,13 +23,13 @@ There is an optimal spacing in the mRNA between the start codon and the ribosome
 
 <p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_spacing.png" width="600"></p>
 
-### 4. Standby site accessibility
-The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{standby}"> term is the energy required to unfold any secondary structure that is initially present in the mRNA that hides the "standby site", which consists of the four bases upstream of the ribosome binding site (RBS). The standby site is the location where the ribosome initially begins to interact with the mRNA during ribosome binding. This energy is calculated by finding the difference between the minimum free energy of the mRNA subsequence [_start_-35, _start_+35] when the standby site subsequence [RBS-5, RBS-1] is allowed to base pair versus when it is forced to be single-stranded. Note that this RBS position is taken as the most 5&prime; base pair formed to the anti-Shine-Dalgarno sequence. (It's binding may not involve all nine of its bases).
+### 4. Standby site structure
+The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{standby}"> term is the energy of any mRNA secondary structure that hides the "standby site", which consists of the four bases upstream of the ribosome binding site (RBS). The standby site is the location where the ribosome initially begins to interact with the mRNA during ribosome binding. It must be single-stranded for this interaction to occur. This energy is calculated by finding the difference between the minimum free energy of the mRNA subsequence [_start_-35, _start_+35] when the standby site subsequence [RBS-5, RBS-1] is allowed to base pair versus when it is forced to be single-stranded. Note that this RBS position is taken as the most 5&prime; base pair formed to the anti-Shine-Dalgarno sequence. (It's binding may not involve all nine of its bases).
 
 <p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_standby.png" width="550"></p>
 
-### 5. mRNA unfolding
-The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA}"> term is the energy required to unfold any secondary structure that is initially present around the start codon in the mRNA on its own in order to allow the ribosome to bind and translation to proceed. This energy is calculated by finding the minimum free energy of the mRNA subsequence [_start_-35, _start_+35].
+### 5. mRNA structure
+The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA}"> term is the energy of mRNA secondary structure that is initially present around the start codon. It must be unfolded for the ribosome to bind and translation to begin. This energy is calculated by finding the minimum free energy of the mRNA subsequence [_start_-35, _start_+35].
 
 <p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_mRNA.png" width="650"></p>
 
@@ -37,7 +37,7 @@ The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mR
 
 These five energies are combined to calculate the total free energy change of ribosome binding to a given start codon:
 
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{total} = \Delta G_{mRNA:rRNA} %2B \Delta G_{start \, codon} %2B \Delta G_{spacing} - \Delta G_{standby} - \Delta G_{mRNA}">
+<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{total} = \Delta G_{final} - \Delta G_{initial} = (\Delta G_{mRNA:rRNA} %2B \Delta G_{start \, codon} %2B \Delta G_{spacing} - \Delta G_{standby}) - \Delta G_{mRNA}">
 
 Finally, we can predict translation initiation rates based on an equation that is derived from the standard relationship between the standard change in the Gibbs free energy of the overall ribosome binding reaction and the equilibrium constant that it predicts for binding of ribosomes to this particular start codon.
 
