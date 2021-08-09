@@ -7,14 +7,14 @@ source version of the [RBS calculator](https://github.com/hsalis/Ribosome-Bindin
 ### [Background](Background)
 Explains the thermodynamic model and shows typical results for _E. coli_ genes.
 
-### [Installation](wiki/Installation)
+### [Installation](Installation)
 Methods that are available for installing OSTIR and its dependencies.
 
-### [Command Line Usage](wiki/Command-Line-Usage)
+### [Command Line Usage](Command-Line-Usage)
 How to run OSTIR at the command line with an explanation of input and output file formats.
 
-### [Python Module Usage](wiki/Python-Module-Usage)
+### [Python Module Usage](Python-Module-Usage)
 How to call OSTIR as a Python function with an explanation of parameters and return values.
 
-### [Developer Information](wiki/Development)
+### [Developer Information](Development)
 How you can contribute to improving OSTIR.
