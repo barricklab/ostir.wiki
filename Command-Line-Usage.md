@@ -45,6 +45,7 @@ _________________________________________________
              ATG              72        227.5882               4          4.6289         -0.6810         -6.5000          0.0039          0.0000         -1.1940
 _________________________________________________
 ```
+See [Output Column Descriptions](#Output-Column-Descriptions) below for an explanation of the output.
 
 ## Example of CSV Input/Output
 
@@ -55,7 +56,7 @@ Example CSV input file (file: `input.csv`):
 | second_sequence | TTCTAGActttaatttaacgtaaataaggaagtcattATGGCGAGCTCTGAAGACGTTATCAAAGAGTTCATGCGTTTCAAAGTTCGTATGGA |                     |
 |                 | TTCTAGActttaatttaacgtaaataaggaagtcattATGGCGAGCTCTGAAGACGTTATCAAAGAGTTCATGCGTTTCAAAGTTCGTATGGA | CCCCCCCCC           |
 
-This example demonstrates that if a column corresponding to a parameter is missing or blank for one input sequence, then the default value for that parameter will be substituted for the missing value. Additional examples of CSV input files can be found in [tests/input](tests/input). 
+This example demonstrates that if a column corresponding to a parameter is missing or blank for one input sequence, then the default value for that parameter will be substituted for the missing value. Additional examples of CSV and FASTA input files can be found in [the tests directory of the code repository](https://github.com/barricklab/ostir/tree/master/tests/input). 
 
 Example command that specifies CSV input and output files, assigns `TCTGAAGAC` as the default anti-Shine-Dalgarno sequence, includes the anti-Shine-Dalgarno sequence as a column in the output, and uses four threads for parallelization:
 ```bash
@@ -75,12 +76,12 @@ Example CSV output (file: `output.csv`):
 | sequence_3      | CCCCCCCCC           | ATG         | 71             | 0.0017     | 22              | 34.1706  | -1.681       | -13.8   | 23.2456    | 0.0        | -1.194         |
 
 
-### Output Column Descriptions
+## Output Column Descriptions
 - `name`: Name of input sequence.
 - `anti-Shine-Dalgarno`: Anti-Shine-Dalgarno sequence.
 - `start_codon`: Start codon for predicted translation initiation rate.
 - `start_position`: Nucleotide position of first start codon base in input sequence. (1-indexed).
-- `expression`: Predicted translation initation rate at this start codon.
+- `expression`: Predicted translation initiation rate at this start codon.
 - `RBS_distance_bp`: Number of nucleotides between the predicted ribosome-binding site (RBS) and the start codon.
 - `dG_total`: Total change in free energy (ΔG) for translation initiation at this RBS.
 - `dG_rRNA:mRNA`: Free energy term for ribosome binding to the mRNA.
@@ -88,3 +89,5 @@ Example CSV output (file: `output.csv`):
 - `dG_spacing`: Free energy term that accounts for the effect of spacing (the number of nucleotides) between an RBS and start codon.
 - `dG_standby`: Free energy term for unfolding mRNA secondary structures that occlude the standby site (the four bases upstream of the RBS).
 - `dG_start_codon`: Free energy term for initiator tRNA binding to the start codon.
+
+For more information about this terminology and a description of the energy terms see the [Background Page](/wiki/Background).
