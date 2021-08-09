@@ -22,4 +22,5 @@ Parameters:
 - `threads`: Number of parallel processes to launch during prediction.
 - `verbose`: Prints debug information
 
-Each item in the returned Python list is a dictionary that has the [output columns described on the Command Line Usage page](Command-Line-Usage#Output-Column-Descriptions).
+Return value:
+A list of predictions, each of which is dictionary that has the [output columns described on the Command Line Usage page](Command-Line-Usage#Output-Column-Descriptions).
