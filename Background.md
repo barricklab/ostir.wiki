@@ -4,7 +4,7 @@ Gene expression in bacteria begins with an RNA polymerase transcribing portions 
 
 ## Thermodynamic Model of Translation Initiation
 
-**OSTIR uses a thermodynamic model developed by Salis et al. (2009) to predict the relative rate of translation initiation from different start codons in bacterial mRNAs.** This model assumes that the rate of translation initiation is determined by the free energy change upon binding of the ribosome to utilize a given start codon in an mRNA sequence. This energy is broken down into several different components that can be calculated using mRNA folding/interaction energies or derived from experiments. OSTIR uses the open source [ViennaRNA package](https://github.com/ViennaRNA/ViennaRNA) for the necessary RNA secondary structure energy calculations. 
+**OSTIR uses a thermodynamic model developed by Salis et al. (2009) to predict the relative rate of translation initiation from different start codons in bacterial mRNAs.** This model assumes that the rate of translation initiation is determined by the free energy change upon binding of the ribosome to utilize a given start codon in an mRNA sequence. This energy is broken down into several different components that can be calculated using mRNA folding/interaction energies or derived from experiments. OSTIR uses the open source [ViennaRNA package](https://github.com/ViennaRNA/ViennaRNA) for the necessary RNA secondary structure energy calculations (Lorenz et al. 2011). 
 
 The five energy components are:
 
@@ -31,7 +31,7 @@ The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{st
 ### 5. mRNA unfolding
 The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA}"> term is the energy required to unfold any secondary structure that is initially present around the start codon in the mRNA on its own in order to allow the ribosome to bind and translation to proceed. This energy is calculated by finding the minimum free energy of the mRNA subsequence [_start_-35, _start_+35].
 
-<p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_mRNA.png" width="400"></p>
+<p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_mRNA.png" width="650"></p>
 
 ### Predicting the translation initiation rate
 
@@ -53,10 +53,12 @@ Although the general thermodynamic model used by OSTIR should apply for any bact
 
 Because OSTIR predictions are relative, it can be helpful to have a frame of reference for what value indicates a start codon with a strong ribosome binding site that is likely to drive significant gene expression in a bacterial cell versus a weak start codon that does not have appreciable activity.
 
-The graph below shows the results of using OSTIR on the entire _E. coli_ MG1655 genome sequence ([GenBank:NC_000913.3](https://www.ncbi.nlm.nih.gov/nuccore/556503834)). For annotated genes that are expressed as proteins, there is a peak in the predicted relative initiation rate around 1,000 and most values are in the range 100-10,000. The distribution for other start codons peaks around a value of 10 and most predicted rates are from roughly from 1 to 100. Note that there are still many potential start codons that do not begin annotated genes that are predicted to have relatively high translation initiation rates. However, they will not lead to translation if they are not in a region of the genome that is transcribed into mRNA.
+The graph below shows the results of using OSTIR on the entire _E. coli_ MG1655 genome sequence ([GenBank:NC_000913.3](https://www.ncbi.nlm.nih.gov/nuccore/556503834)). For the 4,249 annotated protein coding genes, there is a peak in the predicted relative initiation rate around 1,000 and most values are in the range 100-10,000. The distribution for other start codons peaks around a value of 10 and most predicted rates are from roughly from 1 to 100. Note that there are still many potential start codons that do not begin annotated genes that are predicted to have relatively high translation initiation rates. However, they will not lead to translation if they are not in a region of the genome that is transcribed into mRNA.
 
 <p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/Ecoli_genome_predictions.png" width="800"></p>
 
 ## References
 
 Salis HM, Mirsky EA, Voigt CA. (2009) Automated Design of Synthetic Ribosome Binding Sites to Control Protein Expression. *Nat. Biotechnol.* **27**:946–950. https://doi.org/10.1038/nbt.1568.
+
+Lorenz R, Bernhart SH, Höner Zu Siederdissen C, Tafer H, Flamm C, Stadler PF, Hofacker, IL. (2011) ViennaRNA Package 2.0. *Algorithms Mol. Biol.* **6**:26. https://doi.org/10.1186/1748-7188-6-26.
