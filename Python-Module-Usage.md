@@ -23,4 +23,5 @@ Parameters:
 - `verbose`: Prints debug information
 
 Return value:
+
 A list of predictions, each of which is dictionary that has the [output columns described on the Command Line Usage page](Command-Line-Usage#Output-Column-Descriptions).
