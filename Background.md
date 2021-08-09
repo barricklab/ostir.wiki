@@ -8,31 +8,38 @@ Gene expression in bacteria begins with an RNA polymerase transcribing portions 
 
 The five energy components are:
 
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA:rRNA}"> \
-**1. Ribosome binding to the mRNA**\
-This term is the energy of base pairing between the anti-Shine-Dalgarno sequence in the ribosome and the ribosome binding site located upstream of the start codon in the mRNA. The anti-Shine-Dalgarno sequence consists of the nine RNA bases located at the 3&prime; end of the 16S rRNA subunit. This energy is calculated as the minimum free energy found for these nine bases pairing to the mRNA sequence.
+### 1. Ribosome binding to the mRNA
+The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA:rRNA}"> term is the energy of base pairing between the anti-Shine-Dalgarno sequence in the ribosome and the ribosome binding site located upstream of the start codon in the mRNA. The anti-Shine-Dalgarno sequence consists of the nine RNA bases located at the 3&prime; end of the 16S rRNA subunit. This energy is calculated as the minimum free energy found for these nine bases pairing to the mRNA sequence.
 
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{start}"> \
-**2. Start codon binding to the initiator tRNA**\
-This term is the energy of base pairing between the three bases in the anti-codon of the initiator transfer RNA (tRNA) and the start codon in the mRNA.
+<p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_mRNA_rRNA.png" width="600"></p>
 
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{spacing}"> \
-**3. Spacing between the ribosome binding site and the start codon**\
-There is an optimal spacing in the mRNA between the start codon and the ribosome binding site that supports efficient translation initiation. Deviation from this optimal spacing incurs an energy penalty based on a quadratic model fit to experimental data for longer-than-optimal spacing and a sigmoidal model fit to experimental data for shorter-than-optimal spacing.
+### 2. Start codon binding to the initiator tRNA
+The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{start}"> term is the energy of base pairing between the three bases in the anti-codon of the initiator transfer RNA (tRNA) and the start codon in the mRNA.
 
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{standby}"> \
-**4. Standby site accessibility**\
-This term is the energy required to unfold any secondary structure that is initially present in the mRNA that hides the "standby site", which consists of the four bases upstream of the ribosome binding site (RBS). The standby site is the location where the ribosome initially begins to interact with the mRNA during ribosome binding. This energy is calculated by finding the difference between the minimum free energy of the mRNA subsequence [_start_-35, _start_+35] when the standby site subsequence [RBS-5, RBS-1] is allowed to base pair versus when it is forced to be single-stranded. Note that this RBS position is taken as the most 5&prime; base pair formed to the anti-Shine-Dalgarno sequence. (It's binding may not involve all nine of its bases).
+<p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_start.png" width="600"></p>
 
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA}"> \
-**5. mRNA unfolding**\
-This term is the energy required to unfold any secondary structure that is initially present around the start codon in the mRNA on its own in order to allow the ribosome to bind and translation to proceed. This energy is calculated by finding the minimum free energy of the mRNA subsequence [_start_-35, _start_+35].
+### 3. Spacing between the ribosome binding site and the start codon
+There is an optimal spacing in the mRNA between the start codon and the ribosome binding site that supports efficient translation initiation. Deviation from this optimal spacing incurs the energy penalty <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{spacing}"> based on a quadratic model fit to experimental data for longer-than-optimal spacing and a sigmoidal model fit to experimental data for shorter-than-optimal spacing.
+
+<p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_spacing.png" width="600"></p>
+
+### 4. Standby site accessibility
+The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{standby}"> term is the energy required to unfold any secondary structure that is initially present in the mRNA that hides the "standby site", which consists of the four bases upstream of the ribosome binding site (RBS). The standby site is the location where the ribosome initially begins to interact with the mRNA during ribosome binding. This energy is calculated by finding the difference between the minimum free energy of the mRNA subsequence [_start_-35, _start_+35] when the standby site subsequence [RBS-5, RBS-1] is allowed to base pair versus when it is forced to be single-stranded. Note that this RBS position is taken as the most 5&prime; base pair formed to the anti-Shine-Dalgarno sequence. (It's binding may not involve all nine of its bases).
+
+<p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_standby.png" width="550"></p>
+
+### 5. mRNA unfolding
+The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA}"> term is the energy required to unfold any secondary structure that is initially present around the start codon in the mRNA on its own in order to allow the ribosome to bind and translation to proceed. This energy is calculated by finding the minimum free energy of the mRNA subsequence [_start_-35, _start_+35].
+
+<p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_mRNA.png" width="400"></p>
+
+### Predicting the translation initiation rate
 
 These five energies are combined to calculate the total free energy change of ribosome binding to a given start codon:
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{total} = \Delta G_{mRNA:rRNA} %2B \Delta G_{start} %2B \Delta G_{spacing} - \Delta G_{standby} - \Delta G_{mRNA}">
 
-Finally, we can predict translation initiation rates as corresponding to a standard Gibbs free energy equilibrium.
+Finally, we can predict translation initiation rates based on an equation that is derived from the standard relationship between the standard change in the Gibbs free energy of the overall ribosome binding reaction and the equilibrium constant that it predicts for binding of ribosomes to this particular start codon.
 
 <img src="https://render.githubusercontent.com/render/math?math=translation\:\:initiation\:\:rate = Ke^{-\Beta \Delta G_{total}}">
 
@@ -40,13 +47,15 @@ The proportionality constant <img src="https://render.githubusercontent.com/rend
 
 The input data and a script to fit these constants and the additional parameters in the spacing penalty model are provided in the [`calibration`](https://github.com/barricklab/ostir/tree/master/calibration) directory.
 
-## Results for Start Codons of _E. coli_ Genes
+## Results for start codons of _E. coli_ genes
 
 Although the general thermodynamic model used by OSTIR should apply for any bacterial species, it is specifically parameterized based on experiments in _Escherichia coli_.
 
 Because OSTIR predictions are relative, it can be helpful to have a frame of reference for what value indicates a start codon with a strong ribosome binding site that is likely to drive significant gene expression in a bacterial cell versus a weak start codon that does not have appreciable activity.
 
 The graph below shows the results of using OSTIR on the entire _E. coli MG1655 genome (GenBank:NC_000913.3). For annotated genes that are expressed as proteins, there is a peak in the predicted relative initiation rate around 1,000 and most values are in the range 100-10,000. The distribution for other start codons peaks around a value of 10 and most predicted rates are from roughly from 1 to 100. Note that there are still many potential start codons that do not begin annotated genes that are predicted to have relatively high translation initiation rates. However, they will not lead to translation if they are not in a region of the genome that is transcribed into mRNA.
+
+<p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/Ecoli_genome_predictions.png" width="800"></p>
 
 ## References
 
