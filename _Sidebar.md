@@ -2,7 +2,7 @@
 
 ### [Background](wiki/Background)
 
-### [Installation](wiki/Installation)
+### [Installation](Installation)
 
 ### [Command Line Usage](wiki/Command-Line-Usage)
 
