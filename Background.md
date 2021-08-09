@@ -22,7 +22,7 @@ There is an optimal spacing in the mRNA between the start codon and the ribosome
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{standby}"> \
 **4. Accessing the standby site**\
-This term is the energy required to unfold any secondary structure that is initially present in the mRNA that hides the "standby site", which consists of the four bases upstream of the ribosome binding site. The standby site is the location where the ribosome initially begins to interact with the mRNA during ribosome binding. This energy is calculated by finding the difference between the minimum free energy of the mRNA subsequence [_start_-35, _start_+35] when the standby site subsequence [RBS-5, RBS-1] is allowed to base pair versus when it is forced to be single-stranded. Note that this RBS position is taken as the most 5&prime; base pair formed to the anti-Shine-Dalgarno sequence. (It's binding may not involve all nine of its bases).
+This term is the energy required to unfold any secondary structure that is initially present in the mRNA that hides the "standby site", which consists of the four bases upstream of the ribosome binding site (RBS). The standby site is the location where the ribosome initially begins to interact with the mRNA during ribosome binding. This energy is calculated by finding the difference between the minimum free energy of the mRNA subsequence [_start_-35, _start_+35] when the standby site subsequence [RBS-5, RBS-1] is allowed to base pair versus when it is forced to be single-stranded. Note that this RBS position is taken as the most 5&prime; base pair formed to the anti-Shine-Dalgarno sequence. (It's binding may not involve all nine of its bases).
 
 <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA}"> \
 **5. mRNA unfolding**\
@@ -30,22 +30,23 @@ This term is the energy required to unfold any secondary structure that is initi
 
 These five energies are combined to calculate the total free energy change of ribosome binding to a given start codon:
 
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{total} = \Delta G_{mRNA:rRNA} + \Delta G_{start\:codon} + \Delta G_{spacing} - \Delta G_{standby\:site} - \Delta G_{mRNA}">
+<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{total} = \Delta G_{mRNA:rRNA} %2B \Delta G_{start} %2B \Delta G_{spacing} - \Delta G_{standby} - \Delta G_{mRNA}">
 
-\
-<img src="https://render.githubusercontent.com/render/math?math=translation initiation rate = log(K)e^{-\Beta \Delta G_{total}}">
+Finally, we can predict translation initiation rates as corresponding to a standard Gibbs free energy equilibrium.
 
-In addition to fitting the spacing energy penalty from experimental measurements, OSTIR fits the proportionality constant <img src="https://render.githubusercontent.com/render/math?math=K"> and a Boltzmann factor <img src="https://render.githubusercontent.com/render/math?math=\Beta"> in this equation using measurements of fluorescent protein expression from plasmids constructed to have different ribosome binding site contexts as described in Salis et al. (2009). The input data and a script to perform the fitting procedure are provided in the [`calibration`](https://github.com/barricklab/ostir/tree/master/calibration) directory.
+<img src="https://render.githubusercontent.com/render/math?math=translation\:\:initiation\:\:rate = Ke^{-\Beta \Delta G_{total}}">
+
+The proportionality constant <img src="https://render.githubusercontent.com/render/math?math=K"> and Boltzmann factor <img src="https://render.githubusercontent.com/render/math?math=\Beta"> in this equation are fit using measurements of fluorescent protein expression from plasmids constructed to have different ribosome binding site contexts as described in Salis et al. (2009). <img src="https://render.githubusercontent.com/render/math?math=K"> is proportional to the relative mRNA levels of different transcripts. (If a promoter is twice as strong, it will double.) <img src="https://render.githubusercontent.com/render/math?math=\Beta"> is the reciprocal of the universal gas constant times the effective temperature of the system <img src="https://render.githubusercontent.com/render/math?math=RT">. 
+
+The input data and a script to fit these constants and the additional parameters in the spacing penalty model are provided in the [`calibration`](https://github.com/barricklab/ostir/tree/master/calibration) directory.
 
 ## Results for Start Codons of _E. coli_ Genes
 
 Although the general thermodynamic model used by OSTIR should apply for any bacterial species, it is specifically parameterized based on experiments in _Escherichia coli_.
 
-Because OSTIR predictions are relative, it can be helpful to have a reference frame for what value indicates a strong start codon that is likely to drive an appreciable amount of gene expression in a bacterial cell versus a weak start codon that is likely to not be (very) active.
+Because OSTIR predictions are relative, it can be helpful to have a frame of reference for what value indicates a start codon with a strong ribosome binding site that is likely to drive significant gene expression in a bacterial cell versus a weak start codon that does not have appreciable activity.
 
-The graph below shows the results of using OSTIR on the entire _E. coli MG1655 genome (GenBank:NC_000913.3). For annotated genes that are expressed as proteins, there is . Random sequences peak at and range from
-
-Note that there are many potential start codons predicted to have strong, but that these are expected to be in regions of the genome that are not transcribed into mRNA.
+The graph below shows the results of using OSTIR on the entire _E. coli MG1655 genome (GenBank:NC_000913.3). For annotated genes that are expressed as proteins, there is a peak in the predicted relative initiation rate around 1,000 and most values are in the range 100-10,000. The distribution for other start codons peaks around a value of 10 and most predicted rates are from roughly from 1 to 100. Note that there are still many potential start codons that do not begin annotated genes that are predicted to have relatively high translation initiation rates. However, they will not lead to translation if they are not in a region of the genome that is transcribed into mRNA.
 
 ## References
 
