@@ -1,4 +1,4 @@
-OSTIR can be executed via the included command-line script, `ostir`.
+OSTIR can be executed via the included command-line script `ostir`.
 
 ```
 usage: ostir [-h] -i str/filepath [-o filepath] [-v] [-s int] [-e int] [-a str] [-p] [-q] [-j int] [-t [string|csv|fasta]]
@@ -30,7 +30,7 @@ optional arguments:
 
 ## Example of Command Line Input/Output
 
-Example command for specifying the mRNA sequence to search as a parameter:
+Example command for specifying the mRNA sequence to search on the command line:
 ```bash
 ostir -i TTCTAGATGAGAATAAGGTTATGGCGAGCTCTGAAGACGTTATCAAAGAGTTCATGCGTTTCAAAGTTCGTATGGAAGGT 
 ```
@@ -87,4 +87,4 @@ Example CSV output (file: `output.csv`):
 - `dG_mRNA`: Free energy term for unfolding mRNA secondary structures that overlap the RBS and start codon region.
 - `dG_spacing`: Free energy term that accounts for the effect of spacing (the number of nucleotides) between an RBS and start codon.
 - `dG_standby`: Free energy term for unfolding mRNA secondary structures that occlude the standby site (the four bases upstream of the RBS).
-- `dG_start_codon`: Free energy term for initiator tRNA binding to the start codons.
+- `dG_start_codon`: Free energy term for initiator tRNA binding to the start codon.
