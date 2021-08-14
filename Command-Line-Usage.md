@@ -90,4 +90,4 @@ Example CSV output (file: `output.csv`):
 - `dG_standby`: Free energy term for unfolding mRNA secondary structures that occlude the standby site (the four bases upstream of the RBS).
 - `dG_start_codon`: Free energy term for initiator tRNA binding to the start codon.
 
-For more information about this terminology and a description of the energy terms see the [Background Page](/wiki/Background).
+For more information about this terminology and a description of the energy terms see the [Background Page](Background).
