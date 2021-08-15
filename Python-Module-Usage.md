@@ -15,12 +15,12 @@ print(results)
 
 Parameters:
 - `seq`: mRNA sequence to search for translation initiation sites. (REQUIRED)
-- `start`: Most 5' position to consider a start codon beginning. (1-indexed)
-- `end`: "Most 3' position to consider a start codon beginning. (1-indexed)"
-- `name`: Name or id of the sequence to include in output.
-- `aSD`: anti-Shine-Dalgarno sequence. Defaults to that of *E. coli*.
-- `threads`: Number of parallel processes to launch during prediction.
-- `verbose`: Prints debug information
+- `start`: Most 5' position to consider a start codon beginning. (1-indexed) Defaults to first base. (OPTIONAL)
+- `end`: Most 3' position to consider a start codon beginning. (1-indexed) Defaults to last base. (OPTIONAL)
+- `name`: Name or id of the sequence to include in output. Defaults to 'unnamed'. (OPTIONAL)
+- `aSD`: anti-Shine-Dalgarno sequence. Defaults to that of *E. coli*. (OPTIONAL)
+- `threads`: Number of parallel processes to launch during prediction. Defaults to 1. (OPTIONAL)
+- `verbose`: Prints debug information. Defaults to False. (OPTIONAL)
 
 Return value:
 
