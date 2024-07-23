@@ -9,27 +9,28 @@ Gene expression in bacteria begins with an RNA polymerase transcribing portions 
 The five energy components are:
 
 ### 1. Ribosome binding to the mRNA
-The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA:rRNA}"> term is the energy of base pairing between the anti-Shine-Dalgarno sequence in the ribosome and the ribosome binding site located upstream of the start codon in the mRNA. The anti-Shine-Dalgarno sequence consists of the nine RNA bases located at the 3&prime; end of the 16S rRNA subunit. This energy is calculated as the minimum free energy found for these nine bases pairing to the mRNA sequence.
+
+The $`\Delta G_{mRNA:rRNA}`$ term is the energy of base pairing between the anti-Shine-Dalgarno sequence in the ribosome and the ribosome binding site located upstream of the start codon in the mRNA. The anti-Shine-Dalgarno sequence consists of the nine RNA bases located at the 3&prime; end of the 16S rRNA subunit. This energy is calculated as the minimum free energy found for these nine bases pairing to the mRNA sequence.
 
 <p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_mRNA_rRNA.png" width="600"></p>
 
 ### 2. Start codon binding to the initiator tRNA
-The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{start\,codon}"> term is the energy of base pairing between the three bases in the anti-codon of the initiator transfer RNA (tRNA) and the start codon in the mRNA.
+The $`\Delta G_{start\,codon}`$ term is the energy of base pairing between the three bases in the anti-codon of the initiator transfer RNA (tRNA) and the start codon in the mRNA.
 
 <p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_start_codon.png" width="600"></p>
 
 ### 3. Spacing between the ribosome binding site and the start codon
-There is an optimal spacing in the mRNA between the start codon and the ribosome binding site that supports efficient translation initiation. Deviation from this optimal spacing incurs the energy penalty <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{spacing}"> based on a quadratic model fit to experimental data for longer-than-optimal spacing and a sigmoidal model fit to experimental data for shorter-than-optimal spacing.
+There is an optimal spacing in the mRNA between the start codon and the ribosome binding site that supports efficient translation initiation. Deviation from this optimal spacing incurs the energy penalty $`\Delta G_{spacing}`$ based on a quadratic model fit to experimental data for longer-than-optimal spacing and a sigmoidal model fit to experimental data for shorter-than-optimal spacing.
 
 <p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_spacing.png" width="600"></p>
 
 ### 4. Standby site structure
-The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{standby}"> term is the energy of any mRNA secondary structure that hides the "standby site", which consists of the four bases upstream of the ribosome binding site (RBS). The standby site is the location where the ribosome initially begins to interact with the mRNA during ribosome binding. It must be single-stranded for this interaction to occur. This energy is calculated by finding the difference between the minimum free energy of the mRNA subsequence [_start_-35, _start_+35] when the standby site subsequence [RBS-5, RBS-1] is allowed to base pair versus when it is forced to be single-stranded. Note that this RBS position is taken as the most 5&prime; base pair formed to the anti-Shine-Dalgarno sequence. (It's binding may not involve all nine of its bases).
+The $`\Delta G_{standby}`$ term is the energy of any mRNA secondary structure that hides the "standby site", which consists of the four bases upstream of the ribosome binding site (RBS). The standby site is the location where the ribosome initially begins to interact with the mRNA during ribosome binding. It must be single-stranded for this interaction to occur. This energy is calculated by finding the difference between the minimum free energy of the mRNA subsequence [_start_-35, _start_+35] when the standby site subsequence [RBS-5, RBS-1] is allowed to base pair versus when it is forced to be single-stranded. Note that this RBS position is taken as the most 5&prime; base pair formed to the anti-Shine-Dalgarno sequence. (It's binding may not involve all nine of its bases).
 
 <p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_standby.png" width="550"></p>
 
 ### 5. mRNA structure
-The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mRNA}"> term is the energy of mRNA secondary structure that is initially present around the start codon. It must be unfolded for the ribosome to bind and translation to begin. This energy is calculated by finding the minimum free energy of the mRNA subsequence [_start_-35, _start_+35].
+The $`\Delta G_{mRNA}`$ term is the energy of mRNA secondary structure that is initially present around the start codon. It must be unfolded for the ribosome to bind and translation to begin. This energy is calculated by finding the minimum free energy of the mRNA subsequence [_start_-35, _start_+35].
 
 <p align="center"><img src="https://github.com/barricklab/ostir/blob/master/img/deltaG_mRNA.png" width="650"></p>
 
@@ -37,15 +38,15 @@ The <img src="https://render.githubusercontent.com/render/math?math=\Delta G_{mR
 
 These five energies are combined to calculate the total free energy change of ribosome binding to a given start codon. The standby and mRNA structure energies are subtracted because these structures must be disrupted for translation initiation.
 
-<img src="https://render.githubusercontent.com/render/math?math=\Delta G_{total} = \Delta G_{final} - \Delta G_{initial} = (\Delta G_{mRNA:rRNA} %2B \Delta G_{start \, codon} %2B \Delta G_{spacing} - \Delta G_{standby}) - \Delta G_{mRNA}">
+$`\Delta G_{total} = \Delta G_{final} - \Delta G_{initial} = (\Delta G_{mRNA:rRNA} + \Delta G_{start \, codon} + \Delta G_{spacing} - \Delta G_{standby}) - \Delta G_{mRNA}`$ 
 
 \
 Finally, we can predict translation initiation rates based on an equation that is derived from the standard relationship between the standard change in the Gibbs free energy of the overall ribosome binding reaction and the equilibrium constant that it predicts for binding of ribosomes to this particular start codon.
 
-<img src="https://render.githubusercontent.com/render/math?math=Translation\:\:Initiation\:\:Rate = Ke^{-\Beta \Delta G_{total}}">
+$`Translation\:\:Initiation\:\:Rate = Ke^{- \beta \Delta G_{total}}`$ 
 
 \
-The proportionality constant <img src="https://render.githubusercontent.com/render/math?math=K"> and Boltzmann factor <img src="https://render.githubusercontent.com/render/math?math=\Beta"> in this equation are fit using measurements of fluorescent protein expression from plasmids constructed to have different ribosome binding site contexts as described in Salis et al. (2009). <img src="https://render.githubusercontent.com/render/math?math=K"> is proportional to the relative mRNA levels of different transcripts. (If a promoter is twice as strong, it will double.) <img src="https://render.githubusercontent.com/render/math?math=\Beta"> is the reciprocal of the universal gas constant times the effective temperature of the system <img src="https://render.githubusercontent.com/render/math?math=RT">. 
+The proportionality constant $`K`$ and Boltzmann factor $`\beta`$ in this equation are fit using measurements of fluorescent protein expression from plasmids constructed to have different ribosome binding site contexts as described in Salis et al. (2009). $`K`$ is proportional to the relative mRNA levels of different transcripts. (If a promoter is twice as strong, it will double.) $`\beta`$ is the reciprocal of the universal gas constant times the effective temperature of the system $`RT`$. 
 
 The input data and a script to fit these constants and the additional parameters in the spacing penalty model are provided in the [`calibration`](https://github.com/barricklab/ostir/tree/master/calibration) directory.
 
