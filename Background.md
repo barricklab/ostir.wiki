@@ -46,7 +46,7 @@ Finally, we can predict translation initiation rates based on an equation that i
 $`Translation\:\:Initiation\:\:Rate = Ke^{- \beta \Delta G_{total}}`$ 
 
 \
-The proportionality constant $`K`$ and Boltzmann factor $`\beta`$ in this equation are fit using measurements of fluorescent protein expression from plasmids constructed to have different ribosome binding site contexts as described in Salis et al. (2009). $`K`$ is proportional to the relative mRNA levels of different transcripts. (If a promoter is twice as strong, it will double.) $`\beta`$ is the reciprocal of the universal gas constant times the effective temperature of the system $`RT`$. 
+The proportionality constant $`K`$ and Boltzmann factor $`\beta`$ in this equation are fit using measurements of fluorescent protein expression from plasmids constructed to have different ribosome binding site contexts as described in Salis et al. (2009). $`K`$ is a constant that converts between units being measured as a proxy for relative translation initiation rates (fluorescent protein signal output) and the underlying rates determined from the energy model. Its value does not affect the _relative_ translation initiation rates predicted for two transcripts. $`\beta`$ is the reciprocal of the universal gas constant times the effective temperature of the system $`RT`$. The value of $`\beta`$ affects how energy differences scale into differences in translation initiation rates.
 
 The input data and a script to fit these constants and the additional parameters in the spacing penalty model are provided in the [`calibration`](https://github.com/barricklab/ostir/tree/master/calibration) directory.
 
